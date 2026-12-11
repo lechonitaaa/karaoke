@@ -8,9 +8,15 @@
 </head>
 <body class="home">
   <main>
-    <h1>🎤 Karaoke night</h1>
-    <p><a class="btn primary" href="control.html">Control (laptop screen)</a></p>
-    <p><a class="btn" href="tv.html" target="karaoke-tv">TV screen</a></p>
+    <p id="lang-picker"></p>
+    <h1>🎤 <span data-i18n="app.title">Karaoke night</span></h1>
+    <p><a class="btn primary" href="control.html" data-i18n="home.control">Control (laptop screen)</a></p>
+    <p><a class="btn" href="tv.html" target="karaoke-tv" data-i18n="home.tv">TV screen</a></p>
   </main>
+  <script type="module">
+    import { applyStatic, mountLangPicker } from "./js/i18n.js";
+    mountLangPicker(document.getElementById("lang-picker"));
+    applyStatic();
+  </script>
 </body>
 </html>

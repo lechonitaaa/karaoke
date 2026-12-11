@@ -2,6 +2,7 @@
 // It only changes shared state; the TV page does the playing.
 
 import { actions, getApiKey, load, setApiKey, subscribe } from "./store.js";
+import { applyStatic, mountLangPicker, t } from "./i18n.js";
 import { fetchOEmbed, parseVideoId, searchVideos, thumbUrl, watchUrl } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);
@@ -50,9 +51,9 @@ function renderSelected() {
       "div",
       { class: "grow" },
       h("strong", {}, selected.videoTitle),
-      h("a", { href: watchUrl(selected.videoId), target: "_blank", rel: "noopener" }, "Preview on YouTube ↗"),
+      h("a", { href: watchUrl(selected.videoId), target: "_blank", rel: "noopener" }, t("add.preview")),
     ),
-    h("button", { type: "button", class: "btn", onclick: () => selectVideo(null) }, "Change"),
+    h("button", { type: "button", class: "btn", onclick: () => selectVideo(null) }, t("add.change")),
   );
 }
 
@@ -78,12 +79,12 @@ async function runSearch() {
   const query = buildQuery();
   const hint = $("search-hint");
   if (query === "") {
-    setHint(hint, "Type a song title first.");
+    setHint(hint, t("search.needTitle"));
     return;
   }
   const key = getApiKey();
   if (key === "") {
-    setHint(hint, "No API key set (see Settings). Use the button below to search on YouTube, then paste the link.");
+    setHint(hint, t("search.noKey"));
     $("results").replaceChildren(
       h(
         "a",
@@ -93,16 +94,16 @@ async function runSearch() {
           rel: "noopener",
           href: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`,
         },
-        "Search on YouTube ↗",
+        t("search.onYoutube"),
       ),
     );
     return;
   }
-  setHint(hint, "Searching…");
+  setHint(hint, t("search.searching"));
   $("search-btn").disabled = true;
   try {
     const videos = await searchVideos(query, key);
-    setHint(hint, videos.length === 0 ? "No embeddable results – try other words." : "");
+    setHint(hint, videos.length === 0 ? t("search.none") : "");
     $("results").replaceChildren(
       ...videos.map((v) =>
         h(
@@ -115,7 +116,7 @@ async function runSearch() {
       ),
     );
   } catch (err) {
-    setHint(hint, `Search failed: ${err.message}`);
+    setHint(hint, t("search.failed", { msg: err.message }));
   } finally {
     $("search-btn").disabled = false;
   }
@@ -125,10 +126,10 @@ async function useLink() {
   const msg = $("link-msg");
   const id = parseVideoId($("f-link").value);
   if (id === null) {
-    setHint(msg, "That doesn't look like a YouTube link.");
+    setHint(msg, t("link.invalid"));
     return;
   }
-  setHint(msg, "Checking the video…");
+  setHint(msg, t("link.checking"));
   try {
     const info = await fetchOEmbed(id);
     selectVideo(info);
@@ -136,11 +137,11 @@ async function useLink() {
     $("f-link").value = "";
   } catch (err) {
     if (err.code === "NOT_EMBEDDABLE" || err.code === "NOT_FOUND") {
-      setHint(msg, `${err.message} Pick another one.`);
+      setHint(msg, t("link.pickAnother", { msg: err.message }));
     } else {
       // Could not verify (offline / blocked): accept the link, but warn.
-      selectVideo({ videoId: id, videoTitle: `YouTube video ${id}` });
-      setHint(msg, "Could not verify this video – it may not play on the TV.");
+      selectVideo({ videoId: id, videoTitle: t("link.fallbackTitle", { id }) });
+      setHint(msg, t("link.unverified"));
     }
   }
 }
@@ -189,21 +190,19 @@ $("add-form").addEventListener("submit", (e) => {
     videoTitle: selected.videoTitle,
     start: Number.isNaN(start) || start <= 0 ? null : start,
   });
-  flash(`Added: ${names}`);
+  flash(t("add.added", { names }));
   resetForm();
 });
 
 // ---------- now / queue / history ----------
 
-const PHASE_LABEL = { intro: "Next up on the TV", playing: "Singing now" };
-
 function renderNow(s) {
   const box = $("now");
   if (s.now === null) {
-    box.replaceChildren(h("p", { class: "hint" }, "Nobody on stage."));
+    box.replaceChildren(h("p", { class: "hint" }, t("now.nobody")));
   } else {
-    let badge = PHASE_LABEL[s.phase];
-    if (s.paused) badge = s.phase === "intro" ? "On hold" : "Paused";
+    let badge = t(s.phase === "intro" ? "now.intro" : "now.playing");
+    if (s.paused) badge = t(s.phase === "intro" ? "now.hold" : "now.paused");
     box.replaceChildren(
       h("span", { class: `badge ${s.phase}` }, badge),
       h("p", { class: "now-names" }, s.now.names),
@@ -214,7 +213,7 @@ function renderNow(s) {
   $("b-go").disabled = s.phase !== "intro";
   $("b-pause").disabled = !has;
   $("b-skip").disabled = !has;
-  $("b-pause").textContent = s.paused ? "▶ Resume" : s.phase === "intro" ? "⏸ Hold" : "⏸ Pause";
+  $("b-pause").textContent = t(s.paused ? "btn.resume" : s.phase === "intro" ? "btn.hold" : "btn.pause");
 }
 
 function songLine(e) {
@@ -234,10 +233,10 @@ function renderQueue(s) {
         h(
           "div",
           { class: "item-actions" },
-          h("button", { type: "button", class: "icon", title: "Move up", disabled: i === 0, onclick: () => actions.move(e.id, -1) }, "▲"),
-          h("button", { type: "button", class: "icon", title: "Move down", disabled: i === s.queue.length - 1, onclick: () => actions.move(e.id, 1) }, "▼"),
-          h("button", { type: "button", class: "icon", title: "Sing next", disabled: i === 0, onclick: () => actions.playNext(e.id) }, "⤒"),
-          h("button", { type: "button", class: "icon", title: "Remove", onclick: () => actions.remove(e.id) }, "✕"),
+          h("button", { type: "button", class: "icon", title: t("queue.up"), disabled: i === 0, onclick: () => actions.move(e.id, -1) }, "▲"),
+          h("button", { type: "button", class: "icon", title: t("queue.down"), disabled: i === s.queue.length - 1, onclick: () => actions.move(e.id, 1) }, "▼"),
+          h("button", { type: "button", class: "icon", title: t("queue.next"), disabled: i === 0, onclick: () => actions.playNext(e.id) }, "⤒"),
+          h("button", { type: "button", class: "icon", title: t("queue.remove"), onclick: () => actions.remove(e.id) }, "✕"),
         ),
       ),
     ),
@@ -252,7 +251,7 @@ function renderHistory(s) {
         "li",
         { class: "queue-item" },
         h("div", { class: "grow" }, h("strong", {}, e.names), h("div", { class: "muted" }, songLine(e))),
-        h("span", { class: "muted" }, e.status === "skipped" ? "skipped" : "✓"),
+        h("span", { class: "muted" }, e.status === "skipped" ? t("history.skipped") : "✓"),
       ),
     ),
   );
@@ -299,7 +298,7 @@ $("s-countdown").addEventListener("change", () => {
 });
 
 function refreshKeyStatus() {
-  $("key-status").textContent = getApiKey() === "" ? "No key: paste links only." : "Key saved: in-app search enabled.";
+  $("key-status").textContent = t(getApiKey() === "" ? "settings.noKey" : "settings.hasKey");
 }
 $("save-key-btn").addEventListener("click", () => {
   setApiKey($("s-key").value);
@@ -312,7 +311,7 @@ function csvCell(value) {
 }
 
 $("export-btn").addEventListener("click", () => {
-  const rows = [["Singers", "Title", "Artist", "Video", "Status"]];
+  const rows = [["csv.singers", "csv.title", "csv.artist", "csv.video", "csv.status"].map((k) => t(k))];
   for (const e of state.history) rows.push([e.names, e.title, e.artist, watchUrl(e.videoId), e.status]);
   const csv = rows.map((r) => r.map(csvCell).join(",")).join("\n");
   const link = h("a", {
@@ -324,17 +323,19 @@ $("export-btn").addEventListener("click", () => {
 });
 
 $("clear-history-btn").addEventListener("click", () => {
-  if (confirm("Clear the list of played songs?")) actions.clearHistory();
+  if (confirm(t("history.confirmClear"))) actions.clearHistory();
 });
 
 $("reset-btn").addEventListener("click", () => {
-  if (confirm("Reset the whole night? The queue, the current song and the history will be erased.")) {
+  if (confirm(t("settings.confirmReset"))) {
     actions.resetAll();
   }
 });
 
 // ---------- start ----------
 
+applyStatic();
+mountLangPicker($("lang-picker"));
 $("f-karaoke").checked = state.settings.karaokeSuffix;
 refreshKeyStatus();
 subscribe(render);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Karaoke – Control</title>
+  <title data-i18n="control.pageTitle">Karaoke – Control</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="control">
@@ -11,56 +11,57 @@
     <h1>🎤 Karaoke</h1>
     <div class="topbar-actions">
       <span id="toast" class="toast-inline" hidden></span>
-      <button id="open-tv" type="button" class="btn">Open TV screen ↗</button>
+      <span id="lang-picker"></span>
+      <button id="open-tv" type="button" class="btn" data-i18n="openTv">Open TV screen ↗</button>
     </div>
   </header>
 
   <main class="layout">
     <section class="card" aria-labelledby="add-title">
-      <h2 id="add-title">Add a song</h2>
+      <h2 id="add-title" data-i18n="add.title">Add a song</h2>
       <form id="add-form" autocomplete="off">
-        <label>Who is singing?
-          <input id="f-names" required placeholder="Anna &amp; Tom" maxlength="80">
+        <label><span data-i18n="add.names">Who is singing?</span>
+          <input id="f-names" required placeholder="Anna &amp; Tom" data-i18n-placeholder="add.namesPh" maxlength="80">
         </label>
         <div class="row">
-          <label>Song title
-            <input id="f-title" required placeholder="Dancing Queen" maxlength="120">
+          <label><span data-i18n="add.song">Song title</span>
+            <input id="f-title" required placeholder="Dancing Queen" data-i18n-placeholder="add.songPh" maxlength="120">
           </label>
-          <label>Artist
-            <input id="f-artist" placeholder="ABBA" maxlength="120">
+          <label><span data-i18n="add.artist">Artist</span>
+            <input id="f-artist" placeholder="ABBA" data-i18n-placeholder="add.artistPh" maxlength="120">
           </label>
         </div>
 
         <fieldset>
-          <legend>Pick the YouTube video</legend>
+          <legend data-i18n="add.pick">Pick the YouTube video</legend>
           <div class="row search-row">
-            <input id="f-query" placeholder="Search YouTube…" aria-label="Search YouTube">
-            <button id="search-btn" type="button" class="btn">Search</button>
+            <input id="f-query" placeholder="Search YouTube…" aria-label="Search YouTube" data-i18n-placeholder="add.searchPh" data-i18n-aria="add.searchAria">
+            <button id="search-btn" type="button" class="btn" data-i18n="add.search">Search</button>
           </div>
-          <label class="check"><input id="f-karaoke" type="checkbox" checked> Add “karaoke” to the search</label>
+          <label class="check"><input id="f-karaoke" type="checkbox" checked> <span data-i18n="add.suffix">Add “karaoke” to the search</span></label>
           <p id="search-hint" class="hint" hidden></p>
           <div id="results" class="results"></div>
 
           <div class="row paste-row">
-            <input id="f-link" placeholder="…or paste a YouTube link" aria-label="YouTube link">
-            <button id="link-btn" type="button" class="btn">Use link</button>
+            <input id="f-link" placeholder="…or paste a YouTube link" aria-label="YouTube link" data-i18n-placeholder="add.linkPh" data-i18n-aria="add.linkAria">
+            <button id="link-btn" type="button" class="btn" data-i18n="add.useLink">Use link</button>
           </div>
           <p id="link-msg" class="hint" hidden></p>
 
           <div id="selected" class="selected" hidden></div>
         </fieldset>
 
-        <label class="narrow">Start at (seconds, optional)
+        <label class="narrow"><span data-i18n="add.start">Start at (seconds, optional)</span>
           <input id="f-start" type="number" min="0" step="1" placeholder="0">
         </label>
 
-        <button id="add-btn" type="submit" class="btn primary" disabled>Add to the queue</button>
+        <button id="add-btn" type="submit" class="btn primary" data-i18n="add.submit" disabled>Add to the queue</button>
       </form>
     </section>
 
     <div class="stack">
       <section class="card" aria-labelledby="now-title">
-        <h2 id="now-title">On stage</h2>
+        <h2 id="now-title" data-i18n="now.title">On stage</h2>
         <div id="now"></div>
         <div class="row buttons">
           <button id="b-go" type="button" class="btn primary">▶ Go now</button>
@@ -70,35 +71,35 @@
       </section>
 
       <section class="card" aria-labelledby="queue-title">
-        <h2 id="queue-title">Queue <span id="queue-count" class="muted"></span></h2>
+        <h2 id="queue-title"><span data-i18n="queue.title">Queue</span> <span id="queue-count" class="muted"></span></h2>
         <ol id="queue" class="queue"></ol>
-        <p id="queue-empty" class="hint">Nobody is waiting.</p>
+        <p id="queue-empty" class="hint" data-i18n="queue.empty">Nobody is waiting.</p>
       </section>
 
       <details class="card">
-        <summary>Played <span id="history-count" class="muted"></span></summary>
+        <summary><span data-i18n="history.title">Played</span> <span id="history-count" class="muted"></span></summary>
         <ol id="history" class="queue"></ol>
         <div class="row buttons">
-          <button id="export-btn" type="button" class="btn">Export CSV</button>
-          <button id="clear-history-btn" type="button" class="btn">Clear</button>
+          <button id="export-btn" type="button" class="btn" data-i18n="history.export">Export CSV</button>
+          <button id="clear-history-btn" type="button" class="btn" data-i18n="history.clear">Clear</button>
         </div>
       </details>
 
       <details class="card">
-        <summary>Settings</summary>
-        <label class="check"><input id="s-auto" type="checkbox"> Start songs automatically after a countdown</label>
-        <label class="narrow">Countdown (seconds)
+        <summary data-i18n="settings.title">Settings</summary>
+        <label class="check"><input id="s-auto" type="checkbox"> <span data-i18n="settings.auto">Start songs automatically after a countdown</span></label>
+        <label class="narrow"><span data-i18n="settings.countdown">Countdown (seconds)</span>
           <input id="s-countdown" type="number" min="3" max="120" step="1">
         </label>
-        <label>YouTube Data API key (enables in-app search)
+        <label><span data-i18n="settings.key">YouTube Data API key (enables in-app search)</span>
           <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
         </label>
         <div class="row buttons">
-          <button id="save-key-btn" type="button" class="btn">Save key</button>
+          <button id="save-key-btn" type="button" class="btn" data-i18n="settings.saveKey">Save key</button>
           <span id="key-status" class="hint"></span>
         </div>
         <hr>
-        <button id="reset-btn" type="button" class="btn danger">Reset the whole night</button>
+        <button id="reset-btn" type="button" class="btn danger" data-i18n="settings.reset">Reset the whole night</button>
       </details>
     </div>
   </main>

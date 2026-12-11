@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Karaoke – TV</title>
+  <title data-i18n="tv.pageTitle">Karaoke – TV</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="tv">
   <div id="player"></div>
 
   <section id="idle" class="screen" hidden>
-    <p class="eyebrow">🎤 Karaoke night</p>
-    <h1 id="idle-title">Sign up on the computer to get on the list!</h1>
+    <p class="eyebrow" data-i18n="tv.eyebrow">🎤 Karaoke night</p>
+    <h1 id="idle-title" data-i18n="tv.idleTitle">Sign up on the computer to get on the list!</h1>
     <p id="idle-sub" class="sub"></p>
   </section>
 
   <section id="intro" class="screen" hidden>
-    <p class="eyebrow">Up next</p>
+    <p class="eyebrow" data-i18n="tv.upNext">Up next</p>
     <h1 id="intro-names"></h1>
     <p id="intro-song" class="song"></p>
     <p id="intro-artist" class="artist"></p>
@@ -28,9 +28,9 @@
   <div id="toast" class="toast" hidden></div>
 
   <section id="unlock" class="screen unlock">
-    <p class="eyebrow">🎤 Karaoke night</p>
-    <h1>Click anywhere to start the night</h1>
-    <p class="sub">The browser needs one click before it may play sound. This also goes fullscreen (F toggles it).</p>
+    <p class="eyebrow" data-i18n="tv.eyebrow">🎤 Karaoke night</p>
+    <h1 data-i18n="tv.unlockTitle">Click anywhere to start the night</h1>
+    <p class="sub" data-i18n="tv.unlockSub">The browser needs one click before it may play sound. This also goes fullscreen (F toggles it).</p>
   </section>
 
   <script type="module" src="js/tv.js"></script>

@@ -2,18 +2,12 @@
 // It is the only page with side effects (play videos, run the intro countdown).
 
 import { actions, load, subscribe } from "./store.js";
+import { applyStatic, t } from "./i18n.js";
 import { loadYouTubeApi } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);
 
-const ERROR_TEXT = {
-  2: "invalid video",
-  5: "player error",
-  100: "video removed or private",
-  101: "embedding disabled by the owner",
-  150: "embedding disabled by the owner",
-  153: "embedding disabled by the owner",
-};
+const ERROR_KEY = { 2: "err.2", 5: "err.5", 100: "err.100", 101: "err.embed", 150: "err.embed", 153: "err.embed" };
 
 let YTApi = null;
 let player = null;
@@ -46,10 +40,10 @@ function render(s) {
   if (s.phase === "idle") {
     const sub = $("idle-sub");
     if (s.history.length > 0 && s.queue.length === 0) {
-      $("idle-title").textContent = "That was the last song – who's next?";
-      sub.textContent = "Add another song on the computer.";
+      $("idle-title").textContent = t("tv.lastSong");
+      sub.textContent = t("tv.addAnother");
     } else {
-      $("idle-title").textContent = "Sign up on the computer to get on the list!";
+      $("idle-title").textContent = t("tv.idleTitle");
       sub.textContent = "";
     }
   }
@@ -59,7 +53,7 @@ function render(s) {
     $("intro-song").textContent = s.now.title;
     show($("intro-artist"), s.now.artist);
     const next = s.queue[0];
-    show($("intro-then"), next ? `Then: ${next.names} – ${next.title}` : "");
+    show($("intro-then"), next ? t("tv.then", { names: next.names, title: next.title }) : "");
   }
 
   showNotice(s.notice);
@@ -109,12 +103,12 @@ function tick() {
   if (state.phase !== "intro") return;
   const el = $("countdown");
   if (state.paused) {
-    el.textContent = "On hold";
+    el.textContent = t("tv.onHold");
   } else if (state.introEndsAt === null) {
-    el.textContent = "Waiting for the host…";
+    el.textContent = t("tv.waiting");
   } else {
     const left = Math.max(0, Math.ceil((state.introEndsAt - Date.now()) / 1000));
-    el.textContent = `Starting in ${left}`;
+    el.textContent = t("tv.starting", { n: left });
     if (unlocked && playerReady && Date.now() >= state.introEndsAt) actions.go();
   }
 }
@@ -128,8 +122,9 @@ function onPlayerStateChange(event) {
 function onPlayerError(event) {
   const entry = state.now;
   if (entry === null) return;
-  const reason = ERROR_TEXT[event.data] ?? `error ${event.data}`;
-  actions.notify(`"${entry.title}" can't be played (${reason}) – skipped.`);
+  const key = ERROR_KEY[event.data];
+  const reason = key ? t(key) : t("err.other", { code: event.data });
+  actions.notify(t("tv.cantPlay", { title: entry.title, reason }));
   actions.skip();
 }
 
@@ -166,6 +161,8 @@ document.addEventListener("mousemove", () => {
 });
 
 setInterval(tick, 250);
+
+applyStatic();
 
 // If this page was reloaded in the middle of a song, replay the intro.
 actions.recover();

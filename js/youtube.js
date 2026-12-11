@@ -1,5 +1,7 @@
 // YouTube helpers: link parsing, search (Data API v3), oEmbed lookup, IFrame API loader.
 
+import { t } from "./i18n.js";
+
 const ID_RE = /^[\w-]{11}$/;
 
 /** Extract the 11-character video id from a YouTube URL (or a bare id). Returns null if none. */
@@ -48,12 +50,12 @@ export async function fetchOEmbed(videoId) {
   const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(watchUrl(videoId))}`;
   const res = await fetch(url);
   if (res.status === 401 || res.status === 403) {
-    throw Object.assign(new Error("This video can't be embedded in other sites."), { code: "NOT_EMBEDDABLE" });
+    throw Object.assign(new Error(t("yt.notEmbeddable")), { code: "NOT_EMBEDDABLE" });
   }
   if (res.status === 404 || res.status === 400) {
-    throw Object.assign(new Error("Video not found."), { code: "NOT_FOUND" });
+    throw Object.assign(new Error(t("yt.notFound")), { code: "NOT_FOUND" });
   }
-  if (!res.ok) throw new Error(`oEmbed failed (${res.status})`);
+  if (!res.ok) throw new Error(t("yt.oembedFailed", { status: res.status }));
   const data = await res.json();
   return { videoId, videoTitle: data.title, channel: data.author_name };
 }
@@ -72,7 +74,7 @@ export async function searchVideos(query, apiKey) {
   const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`);
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.error?.message ?? `YouTube search failed (${res.status})`);
+    throw new Error(data.error?.message ?? t("yt.searchFailed", { status: res.status }));
   }
   return data.items.map((item) => ({
     videoId: item.id.videoId,
@@ -90,7 +92,7 @@ export function loadYouTubeApi() {
     window.onYouTubeIframeAPIReady = () => resolve(window.YT);
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
-    script.onerror = () => reject(new Error("Could not load the YouTube player (offline?)."));
+    script.onerror = () => reject(new Error(t("yt.loadFailed")));
     document.head.append(script);
   });
   return apiPromise;
