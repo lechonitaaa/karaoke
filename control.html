@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke – Control</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="control">
+  <header class="topbar">
+    <h1>🎤 Karaoke</h1>
+    <div class="topbar-actions">
+      <span id="toast" class="toast-inline" hidden></span>
+      <button id="open-tv" type="button" class="btn">Open TV screen ↗</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Add a song</h2>
+      <form id="add-form" autocomplete="off">
+        <label>Who is singing?
+          <input id="f-names" required placeholder="Anna &amp; Tom" maxlength="80">
+        </label>
+        <div class="row">
+          <label>Song title
+            <input id="f-title" required placeholder="Dancing Queen" maxlength="120">
+          </label>
+          <label>Artist
+            <input id="f-artist" placeholder="ABBA" maxlength="120">
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Pick the YouTube video</legend>
+          <div class="row search-row">
+            <input id="f-query" placeholder="Search YouTube…" aria-label="Search YouTube">
+            <button id="search-btn" type="button" class="btn">Search</button>
+          </div>
+          <label class="check"><input id="f-karaoke" type="checkbox" checked> Add “karaoke” to the search</label>
+          <p id="search-hint" class="hint" hidden></p>
+          <div id="results" class="results"></div>
+
+          <div class="row paste-row">
+            <input id="f-link" placeholder="…or paste a YouTube link" aria-label="YouTube link">
+            <button id="link-btn" type="button" class="btn">Use link</button>
+          </div>
+          <p id="link-msg" class="hint" hidden></p>
+
+          <div id="selected" class="selected" hidden></div>
+        </fieldset>
+
+        <label class="narrow">Start at (seconds, optional)
+          <input id="f-start" type="number" min="0" step="1" placeholder="0">
+        </label>
+
+        <button id="add-btn" type="submit" class="btn primary" disabled>Add to the queue</button>
+      </form>
+    </section>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="now-title">
+        <h2 id="now-title">On stage</h2>
+        <div id="now"></div>
+        <div class="row buttons">
+          <button id="b-go" type="button" class="btn primary">▶ Go now</button>
+          <button id="b-pause" type="button" class="btn">⏸ Pause</button>
+          <button id="b-skip" type="button" class="btn">⏭ Skip</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="queue-title">
+        <h2 id="queue-title">Queue <span id="queue-count" class="muted"></span></h2>
+        <ol id="queue" class="queue"></ol>
+        <p id="queue-empty" class="hint">Nobody is waiting.</p>
+      </section>
+
+      <details class="card">
+        <summary>Played <span id="history-count" class="muted"></span></summary>
+        <ol id="history" class="queue"></ol>
+        <div class="row buttons">
+          <button id="export-btn" type="button" class="btn">Export CSV</button>
+          <button id="clear-history-btn" type="button" class="btn">Clear</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Settings</summary>
+        <label class="check"><input id="s-auto" type="checkbox"> Start songs automatically after a countdown</label>
+        <label class="narrow">Countdown (seconds)
+          <input id="s-countdown" type="number" min="3" max="120" step="1">
+        </label>
+        <label>YouTube Data API key (enables in-app search)
+          <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
+        </label>
+        <div class="row buttons">
+          <button id="save-key-btn" type="button" class="btn">Save key</button>
+          <span id="key-status" class="hint"></span>
+        </div>
+        <hr>
+        <button id="reset-btn" type="button" class="btn danger">Reset the whole night</button>
+      </details>
+    </div>
+  </main>
+
+  <script type="module" src="js/control.js"></script>
+</body>
+</html>

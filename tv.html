@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke – TV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tv">
+  <div id="player"></div>
+
+  <section id="idle" class="screen" hidden>
+    <p class="eyebrow">🎤 Karaoke night</p>
+    <h1 id="idle-title">Sign up on the computer to get on the list!</h1>
+    <p id="idle-sub" class="sub"></p>
+  </section>
+
+  <section id="intro" class="screen" hidden>
+    <p class="eyebrow">Up next</p>
+    <h1 id="intro-names"></h1>
+    <p id="intro-song" class="song"></p>
+    <p id="intro-artist" class="artist"></p>
+    <p id="countdown" class="countdown"></p>
+    <p id="intro-then" class="then"></p>
+  </section>
+
+  <div id="lower" class="lower"><span id="lower-names"></span><span id="lower-song"></span></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <section id="unlock" class="screen unlock">
+    <p class="eyebrow">🎤 Karaoke night</p>
+    <h1>Click anywhere to start the night</h1>
+    <p class="sub">The browser needs one click before it may play sound. This also goes fullscreen (F toggles it).</p>
+  </section>
+
+  <script type="module" src="js/tv.js"></script>
+</body>
+</html>
