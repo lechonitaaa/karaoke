@@ -220,15 +220,15 @@ body.home .btn { margin: 0.4rem; font-size: 0.9rem; padding: 0.9rem 1.6rem; }
 
 /* ---------- guide page ---------- */
 
-.guide { max-width: 860px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem) 4rem; }
+.guide { max-width: 900px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 6vw, 4rem) 5rem; }
 html[lang="fr"] .guide [data-lang="en"], html:not([lang="fr"]) .guide [data-lang="fr"] { display: none; }
 .guide-title { margin: 0 0 0.6rem; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
 .lead strong { color: var(--text); }
 .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-.toc a { font: 500 0.75rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; padding: 0.4rem 0.8rem; border: 1px solid #8a8a8a; border-radius: 999px; }
+.toc a { display: inline-block; font: 500 0.75rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #8a8a8a; border-radius: 999px; background: var(--panel-2); color: var(--text); transition: border-color 0.2s, color 0.2s; }
 .toc a:hover { border-color: var(--accent); color: var(--accent); }
-.guide section { margin-bottom: 1.2rem; scroll-margin-top: 5rem; }
+.guide section { padding: 1.5rem clamp(1.2rem, 4vw, 2.2rem); margin-bottom: 1.2rem; scroll-margin-top: 5rem; }
 .guide ol, .guide ul { padding-left: 1.3rem; margin: 0 0 0.8rem; }
 .guide li { margin-bottom: 0.5rem; }
 .guide ul ul, .guide li > ul { margin-top: 0.5rem; }
