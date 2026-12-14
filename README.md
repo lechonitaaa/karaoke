@@ -104,7 +104,7 @@ YouTube player, exactly like the TV would. This takes about a second.
 | Queue **▲ ▼** | Move someone earlier or later |
 | Queue **⤒** | "Sing next": put them at the front |
 | Queue **✕** | Remove them |
-| **Played** | List of finished and skipped songs, with **Export CSV** to keep the night's playlist |
+| **Played** | List of finished and skipped songs, with **Export to Excel (.xlsx)** to keep the night's playlist |
 
 ### Settings
 

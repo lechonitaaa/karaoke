@@ -3,6 +3,7 @@
 
 import { actions, getApiKey, load, setApiKey, subscribe } from "./store.js";
 import { applyStatic, mountLangPicker, t } from "./i18n.js";
+import { XLSX_MIME, buildXlsx } from "./xlsx.js";
 import { checkPlayable, fetchOEmbed, parseVideoId, playerErrorKey, searchVideos, thumbUrl, watchUrl } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);
@@ -358,17 +359,13 @@ $("save-key-btn").addEventListener("click", () => {
   refreshKeyStatus();
 });
 
-function csvCell(value) {
-  return `"${String(value).replaceAll('"', '""')}"`;
-}
-
 $("export-btn").addEventListener("click", () => {
   const rows = [["csv.singers", "csv.title", "csv.artist", "csv.video", "csv.status"].map((k) => t(k))];
   for (const e of state.history) rows.push([e.names, e.title, e.artist, watchUrl(e.videoId), e.status]);
-  const csv = rows.map((r) => r.map(csvCell).join(",")).join("\n");
+  const bytes = buildXlsx(rows, { sheet: t("history.title"), widths: [28, 36, 28, 46, 12] });
   const link = h("a", {
-    href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })),
-    download: `karaoke-${new Date().toISOString().slice(0, 10)}.csv`,
+    href: URL.createObjectURL(new Blob([bytes], { type: XLSX_MIME })),
+    download: `karaoke-${new Date().toISOString().slice(0, 10)}.xlsx`,
   });
   link.click();
   URL.revokeObjectURL(link.href);
