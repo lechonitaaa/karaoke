@@ -3,11 +3,9 @@
 
 import { actions, load, subscribe } from "./store.js";
 import { applyStatic, t } from "./i18n.js";
-import { loadYouTubeApi } from "./youtube.js";
+import { loadYouTubeApi, playerErrorKey } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);
-
-const ERROR_KEY = { 2: "err.2", 5: "err.5", 100: "err.100", 101: "err.embed", 150: "err.embed", 153: "err.embed" };
 
 let YTApi = null;
 let player = null;
@@ -122,7 +120,7 @@ function onPlayerStateChange(event) {
 function onPlayerError(event) {
   const entry = state.now;
   if (entry === null) return;
-  const key = ERROR_KEY[event.data];
+  const key = playerErrorKey(event.data);
   const reason = key ? t(key) : t("err.other", { code: event.data });
   actions.notify(t("tv.cantPlay", { title: entry.title, reason }));
   actions.skip();

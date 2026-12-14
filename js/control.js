@@ -3,7 +3,7 @@
 
 import { actions, getApiKey, load, setApiKey, subscribe } from "./store.js";
 import { applyStatic, mountLangPicker, t } from "./i18n.js";
-import { fetchOEmbed, parseVideoId, searchVideos, thumbUrl, watchUrl } from "./youtube.js";
+import { checkPlayable, fetchOEmbed, parseVideoId, playerErrorKey, searchVideos, thumbUrl, watchUrl } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -64,6 +64,52 @@ function selectVideo(video) {
   refreshAddButton();
 }
 
+// Videos the YouTube player refused during this session (shown greyed out in search results).
+const badIds = new Set();
+let checkToken = 0;
+
+function reasonText(code) {
+  const key = playerErrorKey(code);
+  return key === null ? t("err.other", { code }) : t(key);
+}
+
+function resultCards() {
+  return $("results").querySelectorAll(".result");
+}
+
+function markBad(videoId) {
+  badIds.add(videoId);
+  for (const card of resultCards()) {
+    if (card.dataset.id !== videoId) continue;
+    card.classList.add("bad");
+    card.disabled = true;
+    if (card.querySelector(".bad-label") === null) {
+      card.append(h("span", { class: "bad-label" }, t("check.bad")));
+    }
+  }
+}
+
+/**
+ * Pick a video, but only after the YouTube player has confirmed it plays on this page.
+ * On failure the video is greyed out and the search results stay so another one can be picked.
+ */
+async function chooseVideo(video, statusEl) {
+  const token = ++checkToken;
+  setHint(statusEl, t("check.checking"));
+  for (const card of resultCards()) card.classList.toggle("checking", card.dataset.id === video.videoId);
+  const result = await checkPlayable(video.videoId);
+  if (token !== checkToken) return false; // the user picked something else meanwhile
+  for (const card of resultCards()) card.classList.remove("checking");
+  if (result.ok === false) {
+    markBad(video.videoId);
+    setHint(statusEl, t("check.failed", { reason: reasonText(result.code) }));
+    return false;
+  }
+  selectVideo(video);
+  setHint(statusEl, result.ok === null ? t("check.unverified") : "");
+  return true;
+}
+
 function suggestQuery() {
   if (queryTouched) return;
   $("f-query").value = `${$("f-title").value} ${$("f-artist").value}`.trim();
@@ -105,15 +151,23 @@ async function runSearch() {
     const videos = await searchVideos(query, key);
     setHint(hint, videos.length === 0 ? t("search.none") : "");
     $("results").replaceChildren(
-      ...videos.map((v) =>
-        h(
+      ...videos.map((v) => {
+        const bad = badIds.has(v.videoId);
+        return h(
           "button",
-          { type: "button", class: "result", onclick: () => selectVideo(v) },
+          {
+            type: "button",
+            class: bad ? "result bad" : "result",
+            "data-id": v.videoId,
+            disabled: bad,
+            onclick: () => chooseVideo(v, hint),
+          },
           h("img", { src: thumbUrl(v.videoId), alt: "", loading: "lazy" }),
           h("span", { class: "result-title" }, v.videoTitle),
           h("span", { class: "muted" }, v.channel),
-        ),
-      ),
+          bad ? h("span", { class: "bad-label" }, t("check.bad")) : null,
+        );
+      }),
     );
   } catch (err) {
     setHint(hint, t("search.failed", { msg: err.message }));
@@ -130,20 +184,18 @@ async function useLink() {
     return;
   }
   setHint(msg, t("link.checking"));
+  let video;
   try {
-    const info = await fetchOEmbed(id);
-    selectVideo(info);
-    setHint(msg, "");
-    $("f-link").value = "";
+    video = await fetchOEmbed(id);
   } catch (err) {
     if (err.code === "NOT_EMBEDDABLE" || err.code === "NOT_FOUND") {
       setHint(msg, t("link.pickAnother", { msg: err.message }));
-    } else {
-      // Could not verify (offline / blocked): accept the link, but warn.
-      selectVideo({ videoId: id, videoTitle: t("link.fallbackTitle", { id }) });
-      setHint(msg, t("link.unverified"));
+      return;
     }
+    // oEmbed unreachable: fall back to the player check alone.
+    video = { videoId: id, videoTitle: t("link.fallbackTitle", { id }) };
   }
+  if (await chooseVideo(video, msg)) $("f-link").value = "";
 }
 
 function resetForm() {

@@ -55,7 +55,7 @@ Both windows must be in the **same browser profile** (they talk to each other th
 1. Type **who is singing**, the **song title** and the **artist**.
 2. Pick the video, either way:
    - **Search** — the query is pre-filled from title and artist, and "karaoke" is added
-     automatically (untick the box to turn that off). Click a result to select it. Needs an API
+     automatically (untick the box to turn that off). Click a result to select it (see "Playability check" below). Needs an API
      key (see below).
    - **Paste a link** — search on YouTube yourself, paste the URL, click **Use link**. The app
      checks that the video can be embedded and refuses it otherwise.
@@ -73,6 +73,18 @@ joins the queue in order of arrival.
 4. When the video ends, shows the next intro card. After the last person it shows
    "That was the last song – who's next?" and does nothing more.
 5. If a video can't be played, it skips it, shows a message on both screens, and moves on.
+
+### Playability check (when you pick a video)
+
+When you click a search result or use a pasted link, the app first loads that video in a hidden
+YouTube player, exactly like the TV would. This takes about a second.
+
+- If it plays: it becomes the selected video.
+- If YouTube refuses it (removed, embedding blocked, …): it is greyed out as "not playable" with
+  the reason, the other results stay on screen, and you pick another one. You find out now, not
+  when the singers are on stage.
+- If YouTube gives no answer in 10 seconds (bad connection): the video is accepted with a
+  warning.
 
 ### Host controls (control page, right)
 
@@ -133,7 +145,8 @@ There is no server-side state: data stays in the browser of the host computer.
 |---------|-----|
 | TV stays on "Click anywhere to start the night" | Click once inside the TV window |
 | TV shows a YouTube error / blank player | You're probably on `file://`. Use `./start.sh` and `http://localhost:8000` |
-| "can't be played (embedding disabled…)" | The owner blocked embedding. Pick another version of the song |
+| "Can't be played here: embedding disabled by the owner" | The owner blocked embedding. Pick another version of the song |
+| "YouTube refused to play on this page (error 153)" for **every** video | The browser isn't sending the page address to YouTube. Open the app at `http://localhost:8000` (not `127.0.0.1` or a LAN address), turn off referrer-blocking privacy extensions or Brave Shields for it, or use Chrome |
 | Control and TV don't react to each other | Use the same browser profile and the same address (`localhost:8000`) on both |
 | Ads before songs | The browser profile isn't signed in to YouTube Premium |
 | Search says "API key not valid" or quota exceeded | Check the key and its referrer restriction, or fall back to pasting links |
