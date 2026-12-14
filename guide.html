@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.pageTitle">Karaoke – Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="guide-page">
+  <header class="topbar">
+    <h1>Karaoke<span>.</span></h1>
+    <div class="topbar-actions">
+      <span id="lang-picker"></span>
+      <a class="btn" href="control.html" data-i18n="guide.back">← Control page</a>
+    </div>
+  </header>
+
+  <main class="guide">
+
+    <!-- ======================= ENGLISH ======================= -->
+    <div data-lang="en">
+      <h2 class="guide-title">How to use the karaoke app</h2>
+      <p class="lead">Two windows share one browser: the <strong>control page</strong> on the laptop, where you
+        sign people up and run the night, and the <strong>TV screen</strong> that plays the videos for the room.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <a href="#en-setup">1. Set up the room</a>
+        <a href="#en-add">2. Add a song</a>
+        <a href="#en-tv">3. What the TV does</a>
+        <a href="#en-host">4. Run the night</a>
+        <a href="#en-settings">5. Settings</a>
+        <a href="#en-key">6. Search and the API key</a>
+        <a href="#en-keys">7. TV shortcuts</a>
+        <a href="#en-help">8. If something goes wrong</a>
+      </nav>
+
+      <section id="en-setup" class="card">
+        <h2>1. Set up the room (5 minutes, before the guests arrive)</h2>
+        <ol>
+          <li>Connect the TV to the computer as a second screen and turn on <strong>extended display</strong> (not mirroring).</li>
+          <li>Use a browser profile signed in to <strong>YouTube Premium</strong>, so there are no ads during songs.</li>
+          <li>Open the control page on the laptop screen.</li>
+          <li>Click <strong>Open TV screen ↗</strong> in the header. A second window opens.</li>
+          <li>Drag that window onto the TV and <strong>click once inside it</strong>. The browser only allows sound after a click, and the click also makes the window fullscreen.</li>
+          <li>Test with one song: add it, wait for the countdown, check you hear it on the TV, then press <strong>Skip</strong>.</li>
+          <li>Open <strong>Settings → Reset the whole night</strong> to clear the test.</li>
+        </ol>
+        <p class="hint">Both windows must stay in the <strong>same browser profile</strong>: they talk to each other through the browser, so no internet connection between them is needed. Keep the computer awake (no sleep, no screen saver).</p>
+      </section>
+
+      <section id="en-add" class="card">
+        <h2>2. Add a song</h2>
+        <p>Guests can register themselves directly on the control page, in the <strong>Add a song</strong> box.</p>
+        <ol>
+          <li><strong>Who is singing?</strong> One or several names, for example “Anna &amp; Tom”.</li>
+          <li><strong>Song title</strong> and <strong>Artist</strong>. The first letter of every word is capitalised automatically.</li>
+          <li><strong>Pick the YouTube video</strong>, in one of two ways:
+            <ul>
+              <li><strong>Search</strong>: type in the search field (it is pre-filled from the title and artist) and click <strong>Search</strong>. “karaoke karafun” is added to the search for you; untick the box to turn that off. Click a result to select it. This needs an API key (see section 6).</li>
+              <li><strong>Paste a link</strong>: search on YouTube yourself, copy the video address, paste it and click <strong>Use link</strong>. This works without any key.</li>
+            </ul>
+          </li>
+          <li>The app checks that the video can really be played on the TV. If YouTube refuses it, it is greyed out with the reason (“not playable”): pick another one. You find out now, not when the singers are on stage.</li>
+          <li>Optional: <strong>Start at (seconds)</strong> skips a long intro on the video.</li>
+          <li>Click <strong>Add to the queue</strong>.</li>
+        </ol>
+        <p class="hint">People are served in order of arrival. If nobody is singing, the first person's intro starts on the TV right away.</p>
+      </section>
+
+      <section id="en-tv" class="card">
+        <h2>3. What the TV does</h2>
+        <ol>
+          <li>It shows an <strong>intro card</strong>: the names, the song and artist, a countdown, and who sings after them.</li>
+          <li>When the countdown reaches zero it plays the video (or waits for you to press <strong>Go now</strong> in manual mode).</li>
+          <li>At the start of the video a short banner shows who is singing. While the video plays, a small <strong>“Next”</strong> box in the top-right corner shows who sings next and which song. It disappears when nobody is waiting.</li>
+          <li>YouTube's own subtitles are always switched off. Lyrics that are part of the karaoke video's picture can't be removed.</li>
+          <li>When the video ends, the next intro card appears automatically. After the last person the TV says so and does nothing more.</li>
+          <li>If a video can't be played, the TV skips it, shows a message on both screens and moves on.</li>
+        </ol>
+      </section>
+
+      <section id="en-host" class="card">
+        <h2>4. Run the night (control page, right side)</h2>
+        <dl class="defs">
+          <dt>On stage</dt><dd>The person currently on the TV (intro or singing). Buttons: <strong>Go now</strong> starts the video right away; <strong>Pause</strong> pauses the video (during an intro it becomes <strong>Hold</strong> and freezes the countdown; press <strong>Resume</strong> to continue); <strong>Skip</strong> moves on to the next person.</dd>
+          <dt>Queue</dt><dd>Everyone waiting, in order. Use <strong>▲ ▼</strong> to move someone earlier or later, <strong>⤒</strong> to make them sing next, and <strong>✕</strong> to remove them.</dd>
+          <dt>Played</dt><dd>Finished and skipped songs, under the Add a song box. <strong>Export to Excel (.xlsx)</strong> saves the night's playlist; <strong>Clear</strong> empties the list.</dd>
+        </dl>
+      </section>
+
+      <section id="en-settings" class="card">
+        <h2>5. Settings</h2>
+        <p>Click <strong>⚙ Settings</strong> in the header. Changes apply immediately. The panel closes when you click elsewhere or press <kbd>Esc</kbd>.</p>
+        <ul>
+          <li><strong>Start songs automatically after a countdown</strong>: on by default. Switch it off for <em>manual mode</em>, where each intro waits until you press <strong>Go now</strong>.</li>
+          <li><strong>Countdown</strong>: seconds between the intro card and the video (3 to 120).</li>
+          <li><strong>YouTube Data API key</strong>: turns on search inside the app. Click the <strong>?</strong> next to it for a step-by-step guide.</li>
+          <li><strong>Reset the whole night</strong>: erases the queue, the current song and the played list. Settings are kept.</li>
+        </ul>
+      </section>
+
+      <section id="en-key" class="card">
+        <h2>6. Search and the API key</h2>
+        <p>Without a key everything still works: guests just paste links. With a free YouTube Data API key, they can search without leaving the app. Open <strong>Settings</strong> and click the <strong>?</strong> next to the key field for the steps. The key is stored only in this browser. Each search uses 100 of the 10,000 free daily units, so about 100 searches a day.</p>
+      </section>
+
+      <section id="en-keys" class="card">
+        <h2>7. TV keyboard shortcuts</h2>
+        <p>With the TV window selected:</p>
+        <ul>
+          <li><kbd>Space</kbd>: during an intro, start now; while playing, pause / resume.</li>
+          <li><kbd>N</kbd>: skip the current song.</li>
+          <li><kbd>F</kbd>: toggle fullscreen.</li>
+        </ul>
+      </section>
+
+      <section id="en-help" class="card">
+        <h2>8. If something goes wrong</h2>
+        <dl class="defs">
+          <dt>No sound on the TV</dt><dd>Click once inside the TV window, and check the TV is the audio output (for example HDMI) in the computer's sound settings.</dd>
+          <dt>The TV doesn't follow the control page</dt><dd>Both windows must be in the same browser profile. Close the TV window and click <strong>Open TV screen ↗</strong> again.</dd>
+          <dt>Search says “Permission denied”</dt><dd>The key is restricted to other addresses. In Google Cloud, add this page's address to the key's website restrictions (see the <strong>?</strong> in Settings).</dd>
+          <dt>A song gets skipped</dt><dd>YouTube refused that video. Pick another version when you add the song, since the check happens at that moment.</dd>
+          <dt>Ads appear</dt><dd>The browser profile isn't signed in to YouTube Premium.</dd>
+        </dl>
+      </section>
+    </div>
+
+    <!-- ======================= FRANÇAIS ======================= -->
+    <div data-lang="fr">
+      <h2 class="guide-title">Comment utiliser l'appli karaoké</h2>
+      <p class="lead">Deux fenêtres dans le même navigateur : la <strong>page de contrôle</strong> sur l'ordinateur,
+        où l'on inscrit les gens et où l'on pilote la soirée, et l'<strong>écran TV</strong> qui joue les vidéos pour la salle.</p>
+
+      <nav class="toc" aria-label="Sommaire">
+        <a href="#fr-setup">1. Installer la salle</a>
+        <a href="#fr-add">2. Ajouter une chanson</a>
+        <a href="#fr-tv">3. Ce que fait la TV</a>
+        <a href="#fr-host">4. Piloter la soirée</a>
+        <a href="#fr-settings">5. Réglages</a>
+        <a href="#fr-key">6. Recherche et clé API</a>
+        <a href="#fr-keys">7. Raccourcis TV</a>
+        <a href="#fr-help">8. En cas de souci</a>
+      </nav>
+
+      <section id="fr-setup" class="card">
+        <h2>1. Installer la salle (5 minutes, avant l'arrivée des invités)</h2>
+        <ol>
+          <li>Branchez la TV à l'ordinateur comme second écran et activez l'<strong>affichage étendu</strong> (pas la recopie).</li>
+          <li>Utilisez un profil de navigateur connecté à <strong>YouTube Premium</strong>, pour ne pas avoir de pubs pendant les chansons.</li>
+          <li>Ouvrez la page de contrôle sur l'écran de l'ordinateur.</li>
+          <li>Cliquez sur <strong>Ouvrir l'écran TV ↗</strong> dans l'en-tête. Une deuxième fenêtre s'ouvre.</li>
+          <li>Glissez cette fenêtre sur la TV et <strong>cliquez une fois dedans</strong>. Le navigateur n'autorise le son qu'après un clic, et ce clic passe aussi la fenêtre en plein écran.</li>
+          <li>Faites un test avec une chanson : ajoutez-la, attendez le compte à rebours, vérifiez que le son sort de la TV, puis appuyez sur <strong>Passer</strong>.</li>
+          <li>Ouvrez <strong>Réglages → Réinitialiser toute la soirée</strong> pour effacer le test.</li>
+        </ol>
+        <p class="hint">Les deux fenêtres doivent rester dans le <strong>même profil de navigateur</strong> : elles communiquent via le navigateur, aucune connexion internet entre elles n'est nécessaire. Empêchez l'ordinateur de se mettre en veille.</p>
+      </section>
+
+      <section id="fr-add" class="card">
+        <h2>2. Ajouter une chanson</h2>
+        <p>Les invités peuvent s'inscrire eux-mêmes sur la page de contrôle, dans la boîte <strong>Ajouter une chanson</strong>.</p>
+        <ol>
+          <li><strong>Qui chante ?</strong> Un ou plusieurs noms, par exemple « Anna &amp; Tom ».</li>
+          <li><strong>Titre de la chanson</strong> et <strong>Artiste</strong>. La première lettre de chaque mot passe automatiquement en majuscule.</li>
+          <li><strong>Choisir la vidéo YouTube</strong>, de deux façons :
+            <ul>
+              <li><strong>Rechercher</strong> : tapez dans le champ de recherche (pré-rempli avec le titre et l'artiste) et cliquez sur <strong>Rechercher</strong>. « karaoke karafun » est ajouté à la recherche ; décochez la case pour l'éviter. Cliquez sur un résultat pour le choisir. Il faut une clé API (voir section 6).</li>
+              <li><strong>Coller un lien</strong> : cherchez vous-même sur YouTube, copiez l'adresse de la vidéo, collez-la et cliquez sur <strong>Utiliser le lien</strong>. Cela marche sans clé.</li>
+            </ul>
+          </li>
+          <li>L'appli vérifie que la vidéo peut vraiment être lue sur la TV. Si YouTube la refuse, elle est grisée avec la raison (« non lisible ») : choisissez-en une autre. Vous le savez tout de suite, pas quand les chanteurs sont sur scène.</li>
+          <li>Facultatif : <strong>Début à (secondes)</strong> saute une longue introduction de la vidéo.</li>
+          <li>Cliquez sur <strong>Ajouter à la file</strong>.</li>
+        </ol>
+        <p class="hint">Les gens passent dans l'ordre d'arrivée. Si personne ne chante, l'intro de la première personne démarre tout de suite sur la TV.</p>
+      </section>
+
+      <section id="fr-tv" class="card">
+        <h2>3. Ce que fait la TV</h2>
+        <ol>
+          <li>Elle affiche une <strong>carte d'intro</strong> : les noms, la chanson et l'artiste, un compte à rebours et qui chante ensuite.</li>
+          <li>À zéro, elle lance la vidéo (ou attend que vous appuyiez sur <strong>C'est parti</strong> en mode manuel).</li>
+          <li>Au début de la vidéo, un court bandeau indique qui chante. Pendant la vidéo, une petite boîte <strong>« Ensuite »</strong> en haut à droite indique qui chante après et quelle chanson. Elle disparaît quand plus personne n'attend.</li>
+          <li>Les sous-titres de YouTube sont toujours désactivés. Les paroles qui font partie de l'image de la vidéo karaoké ne peuvent pas être retirées.</li>
+          <li>Quand la vidéo se termine, la carte d'intro suivante apparaît toute seule. Après la dernière personne, la TV l'indique et ne fait plus rien.</li>
+          <li>Si une vidéo ne peut pas être lue, la TV la saute, affiche un message sur les deux écrans et continue.</li>
+        </ol>
+      </section>
+
+      <section id="fr-host" class="card">
+        <h2>4. Piloter la soirée (page de contrôle, côté droit)</h2>
+        <dl class="defs">
+          <dt>Sur scène</dt><dd>La personne actuellement sur la TV (intro ou chant). Boutons : <strong>C'est parti</strong> lance la vidéo tout de suite ; <strong>Pause</strong> met la vidéo en pause (pendant une intro il devient <strong>Attendre</strong> et fige le compte à rebours ; appuyez sur <strong>Reprendre</strong> pour continuer) ; <strong>Passer</strong> passe à la personne suivante.</dd>
+          <dt>File d'attente</dt><dd>Tous ceux qui attendent, dans l'ordre. Utilisez <strong>▲ ▼</strong> pour avancer ou reculer quelqu'un, <strong>⤒</strong> pour le faire chanter ensuite, et <strong>✕</strong> pour le retirer.</dd>
+          <dt>Déjà passés</dt><dd>Les chansons terminées ou passées, sous la boîte Ajouter une chanson. <strong>Exporter vers Excel (.xlsx)</strong> enregistre la playlist de la soirée ; <strong>Effacer</strong> vide la liste.</dd>
+        </dl>
+      </section>
+
+      <section id="fr-settings" class="card">
+        <h2>5. Réglages</h2>
+        <p>Cliquez sur <strong>⚙ Réglages</strong> dans l'en-tête. Les changements s'appliquent immédiatement. Le panneau se ferme quand vous cliquez ailleurs ou appuyez sur <kbd>Échap</kbd>.</p>
+        <ul>
+          <li><strong>Lancer les chansons automatiquement après un compte à rebours</strong> : activé par défaut. Désactivez-le pour le <em>mode manuel</em>, où chaque intro attend que vous appuyiez sur <strong>C'est parti</strong>.</li>
+          <li><strong>Compte à rebours</strong> : secondes entre la carte d'intro et la vidéo (3 à 120).</li>
+          <li><strong>Clé API YouTube Data</strong> : active la recherche dans l'appli. Cliquez sur le <strong>?</strong> à côté pour un guide pas à pas.</li>
+          <li><strong>Réinitialiser toute la soirée</strong> : efface la file, la chanson en cours et la liste des passages. Les réglages sont conservés.</li>
+        </ul>
+      </section>
+
+      <section id="fr-key" class="card">
+        <h2>6. Recherche et clé API</h2>
+        <p>Sans clé, tout fonctionne : les invités collent simplement des liens. Avec une clé YouTube Data API gratuite, ils peuvent chercher sans quitter l'appli. Ouvrez les <strong>Réglages</strong> et cliquez sur le <strong>?</strong> à côté du champ de la clé pour les étapes. La clé n'est stockée que dans ce navigateur. Chaque recherche consomme 100 des 10 000 unités gratuites par jour, soit environ 100 recherches par jour.</p>
+      </section>
+
+      <section id="fr-keys" class="card">
+        <h2>7. Raccourcis clavier de la TV</h2>
+        <p>Avec la fenêtre TV sélectionnée :</p>
+        <ul>
+          <li><kbd>Espace</kbd> : pendant une intro, démarrer tout de suite ; pendant la vidéo, pause / reprise.</li>
+          <li><kbd>N</kbd> : passer la chanson en cours.</li>
+          <li><kbd>F</kbd> : activer / quitter le plein écran.</li>
+        </ul>
+      </section>
+
+      <section id="fr-help" class="card">
+        <h2>8. En cas de souci</h2>
+        <dl class="defs">
+          <dt>Pas de son sur la TV</dt><dd>Cliquez une fois dans la fenêtre TV, et vérifiez dans les réglages son de l'ordinateur que la TV (par exemple HDMI) est la sortie audio.</dd>
+          <dt>La TV ne suit pas la page de contrôle</dt><dd>Les deux fenêtres doivent être dans le même profil de navigateur. Fermez la fenêtre TV et cliquez de nouveau sur <strong>Ouvrir l'écran TV ↗</strong>.</dd>
+          <dt>La recherche affiche « Permission denied »</dt><dd>La clé est restreinte à d'autres adresses. Dans Google Cloud, ajoutez l'adresse de cette page aux restrictions de sites web de la clé (voir le <strong>?</strong> dans les Réglages).</dd>
+          <dt>Une chanson est sautée</dt><dd>YouTube a refusé cette vidéo. Choisissez une autre version à l'ajout de la chanson, car la vérification se fait à ce moment-là.</dd>
+          <dt>Des pubs apparaissent</dt><dd>Le profil du navigateur n'est pas connecté à YouTube Premium.</dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { applyStatic, mountLangPicker } from "./js/i18n.js";
+    mountLangPicker(document.getElementById("lang-picker"));
+    applyStatic();
+  </script>
+</body>
+</html>

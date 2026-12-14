@@ -55,6 +55,8 @@ Both windows must be in the **same browser profile** (they talk to each other th
 
 ## Operate it during the night
 
+The app also has an in-app guide (English and French): click **? Guide** in the header of the control page.
+
 ### Adding a song (control page, left)
 
 1. Type **who is singing**, the **song title** and the **artist**.
