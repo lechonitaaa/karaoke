@@ -156,3 +156,14 @@ body.home .btn { margin: 0.4rem; font-size: 1.1rem; padding: 0.9rem 1.4rem; }
 .result.checking { outline: 2px solid var(--accent-2); }
 .result.bad { opacity: 0.45; cursor: not-allowed; border-color: var(--danger); }
 .bad-label { color: var(--danger); font-size: 0.8rem; font-weight: 600; }
+
+/* ---------- "next up" corner (TV, while a video plays) ---------- */
+
+.next-corner {
+  position: fixed; top: 2.2vw; right: 2.2vw; z-index: 6; max-width: 32vw;
+  display: flex; flex-direction: column; gap: 0.2vw; text-align: right;
+  padding: 0.8vw 1.4vw; border-radius: 1vw; background: rgba(18, 16, 28, 0.82);
+}
+.next-label { font-size: 1vw; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.next-corner strong { font-size: 1.8vw; line-height: 1.15; }
+.next-corner span:last-child { font-size: 1.3vw; color: var(--muted); }

@@ -54,6 +54,15 @@ function render(s) {
     show($("intro-then"), next ? t("tv.then", { names: next.names, title: next.title }) : "");
   }
 
+  // Small "next up" box in the corner while a video is playing.
+  const upcoming = s.queue[0];
+  const corner = $("next-corner");
+  corner.hidden = !(unlocked && s.phase === "playing" && upcoming !== undefined);
+  if (!corner.hidden) {
+    $("next-names").textContent = upcoming.names;
+    $("next-song").textContent = upcoming.artist === "" ? upcoming.title : `${upcoming.title} – ${upcoming.artist}`;
+  }
+
   showNotice(s.notice);
   syncPlayer();
   tick();
@@ -111,7 +120,19 @@ function tick() {
   }
 }
 
+// Turn YouTube's own captions off, even if the account or browser has them on by default.
+// (Lyrics burned into a karaoke video are part of the picture and can't be removed.)
+function hideCaptions() {
+  try {
+    player.unloadModule("captions");
+    player.unloadModule("cc");
+  } catch {
+    // The module may not be loaded for this video; nothing to turn off.
+  }
+}
+
 function onPlayerStateChange(event) {
+  if (event.data === YTApi.PlayerState.PLAYING) hideCaptions();
   if (event.data === YTApi.PlayerState.ENDED && state.now !== null && state.now.id === loadedId) {
     actions.ended(state.now.id);
   }
@@ -179,6 +200,7 @@ loadYouTubeApi()
         playsinline: 1,
         modestbranding: 1,
         iv_load_policy: 3,
+        cc_load_policy: 0,
         disablekb: 1,
         fs: 0,
         origin: location.origin,

@@ -69,7 +69,10 @@ joins the queue in order of arrival.
 
 1. Shows an **intro card**: names, song title, artist, a countdown, and who sings after them.
 2. Plays the video when the countdown reaches zero (or when you press **Go now** in manual mode).
-3. Shows a short "now singing" banner at the start of the video.
+3. Shows a short "now singing" banner at the start of the video, and keeps a small "Next" box in the
+   top-right corner (who sings next and which song) while the video plays. It disappears when
+   nobody is waiting. YouTube's own captions are always switched off; lyrics that are part of
+   a karaoke video's picture can't be removed.
 4. When the video ends, shows the next intro card. After the last person it shows
    "That was the last song – who's next?" and does nothing more.
 5. If a video can't be played, it skips it, shows a message on both screens, and moves on.
