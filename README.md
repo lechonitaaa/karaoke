@@ -59,7 +59,7 @@ Both windows must be in the **same browser profile** (they talk to each other th
 
 1. Type **who is singing**, the **song title** and the **artist**.
 2. Pick the video, either way:
-   - **Search** — the query is pre-filled from title and artist, and "karaoke" is added
+   - **Search** — the query is pre-filled from title and artist, and "karaoke karafun" is added
      automatically (untick the box to turn that off). Click a result to select it (see "Playability check" below). Needs an API
      key (see below).
    - **Paste a link** — search on YouTube yourself, paste the URL, click **Use link**. The app

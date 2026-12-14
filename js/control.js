@@ -119,7 +119,9 @@ function suggestQuery() {
 function buildQuery() {
   const base = $("f-query").value.trim();
   if (base === "") return "";
-  return $("f-karaoke").checked && !/karaoke/i.test(base) ? `${base} karaoke` : base;
+  if (!$("f-karaoke").checked || /karafun/i.test(base)) return base;
+  // Add only the words the user has not typed already.
+  return /karaoke/i.test(base) ? `${base} karafun` : `${base} karaoke karafun`;
 }
 
 async function runSearch() {
