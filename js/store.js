@@ -24,13 +24,31 @@ function defaults() {
   };
 }
 
+/**
+ * Capitalise the first letter of each word when it is lowercase ("dancing queen" -> "Dancing Queen").
+ * Other letters are left alone, so "ABBA" and "McFly" stay as typed.
+ */
+export function capitalizeWords(text) {
+  return text.replace(/(^|[\s(\[\-/"“«])(\p{Ll})/gu, (_, before, letter) => before + letter.toUpperCase());
+}
+
+function tidy(entry) {
+  if (entry === null || entry === undefined) return entry;
+  return { ...entry, title: capitalizeWords(entry.title ?? ""), artist: capitalizeWords(entry.artist ?? "") };
+}
+
 export function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw === null) return defaults();
     const saved = JSON.parse(raw);
     const base = defaults();
-    return { ...base, ...saved, settings: { ...base.settings, ...saved.settings } };
+    const state = { ...base, ...saved, settings: { ...base.settings, ...saved.settings } };
+    // Also fix entries saved before this rule existed.
+    state.queue = state.queue.map(tidy);
+    state.history = state.history.map(tidy);
+    state.now = tidy(state.now);
+    return state;
   } catch {
     return defaults();
   }
@@ -85,7 +103,7 @@ export const actions = {
   /** Register someone. If nothing is going on, their intro starts right away. */
   add(entry) {
     update((s) => {
-      s.queue.push({ ...entry, id: crypto.randomUUID(), addedAt: Date.now() });
+      s.queue.push({ ...tidy(entry), id: crypto.randomUUID(), addedAt: Date.now() });
       if (s.phase === "idle") advance(s, null);
     });
   },
