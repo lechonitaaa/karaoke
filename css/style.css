@@ -167,3 +167,23 @@ body.home .btn { margin: 0.4rem; font-size: 1.1rem; padding: 0.9rem 1.4rem; }
 .next-label { font-size: 1vw; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .next-corner strong { font-size: 1.8vw; line-height: 1.15; }
 .next-corner span:last-child { font-size: 1.3vw; color: var(--muted); }
+
+/* ---------- settings dropdown (control header) ---------- */
+
+.settings-menu { position: relative; }
+.settings-panel {
+  position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 20;
+  width: min(92vw, 380px); padding: 1rem 1.1rem;
+  background: var(--panel); border: 1px solid var(--panel-2); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.settings-panel label:last-of-type { margin-bottom: 0.4rem; }
+
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem 0.8rem; }
+  .topbar h1 { white-space: nowrap; }
+  .topbar-actions { flex-wrap: wrap; gap: 0.5rem; }
+  /* Anchor the dropdown to the whole header so it always fits on screen. */
+  .settings-menu { position: static; }
+  .settings-panel { left: 0.6rem; right: 0.6rem; width: auto; top: 100%; }
+}

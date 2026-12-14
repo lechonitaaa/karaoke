@@ -343,6 +343,22 @@ $("b-pause").addEventListener("click", () => actions.togglePause());
 $("b-skip").addEventListener("click", () => actions.skip());
 $("open-tv").addEventListener("click", () => window.open("tv.html", "karaoke-tv"));
 
+// Settings dropdown in the header: opens on click, closes on outside click or Escape.
+function setSettingsOpen(open) {
+  $("settings-panel").hidden = !open;
+  $("settings-btn").setAttribute("aria-expanded", String(open));
+}
+$("settings-btn").addEventListener("click", () => setSettingsOpen($("settings-panel").hidden));
+document.addEventListener("click", (e) => {
+  if (!$("settings-panel").hidden && e.target.closest(".settings-menu") === null) setSettingsOpen(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("settings-panel").hidden) {
+    setSettingsOpen(false);
+    $("settings-btn").focus();
+  }
+});
+
 $("s-auto").addEventListener("change", () => actions.setSettings({ autoAdvance: $("s-auto").checked }));
 $("s-countdown").addEventListener("change", () => {
   const value = Math.min(120, Math.max(3, Number.parseInt($("s-countdown").value, 10) || 10));

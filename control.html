@@ -13,11 +13,30 @@
     <div class="topbar-actions">
       <span id="toast" class="toast-inline" hidden></span>
       <span id="lang-picker"></span>
+      <div class="settings-menu">
+        <button id="settings-btn" type="button" class="btn" aria-expanded="false" aria-controls="settings-panel">⚙ <span data-i18n="settings.title">Settings</span> <span aria-hidden="true">▾</span></button>
+        <div id="settings-panel" class="settings-panel" hidden>
+          <label class="check"><input id="s-auto" type="checkbox"> <span data-i18n="settings.auto">Start songs automatically after a countdown</span></label>
+          <label class="narrow"><span data-i18n="settings.countdown">Countdown (seconds)</span>
+            <input id="s-countdown" type="number" min="3" max="120" step="1">
+          </label>
+          <label><span data-i18n="settings.key">YouTube Data API key (enables in-app search)</span>
+            <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
+          </label>
+          <div class="row buttons">
+            <button id="save-key-btn" type="button" class="btn" data-i18n="settings.saveKey">Save key</button>
+            <span id="key-status" class="hint"></span>
+          </div>
+          <hr>
+          <button id="reset-btn" type="button" class="btn danger" data-i18n="settings.reset">Reset the whole night</button>
+        </div>
+      </div>
       <button id="open-tv" type="button" class="btn" data-i18n="openTv">Open TV screen ↗</button>
     </div>
   </header>
 
   <main class="layout">
+    <div class="stack">
     <section class="card" aria-labelledby="add-title">
       <h2 id="add-title" data-i18n="add.title">Add a song</h2>
       <form id="add-form" autocomplete="off">
@@ -60,6 +79,16 @@
       </form>
     </section>
 
+      <details class="card">
+        <summary><span data-i18n="history.title">Played</span> <span id="history-count" class="muted"></span></summary>
+        <ol id="history" class="queue"></ol>
+        <div class="row buttons">
+          <button id="export-btn" type="button" class="btn" data-i18n="history.export">Export to Excel (.xlsx)</button>
+          <button id="clear-history-btn" type="button" class="btn" data-i18n="history.clear">Clear</button>
+        </div>
+      </details>
+    </div>
+
     <div class="stack">
       <section class="card" aria-labelledby="now-title">
         <h2 id="now-title" data-i18n="now.title">On stage</h2>
@@ -76,32 +105,6 @@
         <ol id="queue" class="queue"></ol>
         <p id="queue-empty" class="hint" data-i18n="queue.empty">Nobody is waiting.</p>
       </section>
-
-      <details class="card">
-        <summary><span data-i18n="history.title">Played</span> <span id="history-count" class="muted"></span></summary>
-        <ol id="history" class="queue"></ol>
-        <div class="row buttons">
-          <button id="export-btn" type="button" class="btn" data-i18n="history.export">Export to Excel (.xlsx)</button>
-          <button id="clear-history-btn" type="button" class="btn" data-i18n="history.clear">Clear</button>
-        </div>
-      </details>
-
-      <details class="card">
-        <summary data-i18n="settings.title">Settings</summary>
-        <label class="check"><input id="s-auto" type="checkbox"> <span data-i18n="settings.auto">Start songs automatically after a countdown</span></label>
-        <label class="narrow"><span data-i18n="settings.countdown">Countdown (seconds)</span>
-          <input id="s-countdown" type="number" min="3" max="120" step="1">
-        </label>
-        <label><span data-i18n="settings.key">YouTube Data API key (enables in-app search)</span>
-          <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
-        </label>
-        <div class="row buttons">
-          <button id="save-key-btn" type="button" class="btn" data-i18n="settings.saveKey">Save key</button>
-          <span id="key-status" class="hint"></span>
-        </div>
-        <hr>
-        <button id="reset-btn" type="button" class="btn danger" data-i18n="settings.reset">Reset the whole night</button>
-      </details>
     </div>
   </main>
 

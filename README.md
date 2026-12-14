@@ -108,6 +108,9 @@ YouTube player, exactly like the TV would. This takes about a second.
 
 ### Settings
 
+Open them with the **⚙ Settings** button in the header of the control page; the dropdown closes
+when you click elsewhere or press `Esc`. Changes apply immediately.
+
 - **Start songs automatically after a countdown** — on by default (10 s). Switch it off for
   manual mode: each intro waits until you press **Go now**.
 - **Countdown** — seconds between the intro card and the video (3–120).
