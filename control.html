@@ -20,13 +20,27 @@
           <label class="narrow"><span data-i18n="settings.countdown">Countdown (seconds)</span>
             <input id="s-countdown" type="number" min="3" max="120" step="1">
           </label>
-          <label><span data-i18n="settings.key">YouTube Data API key (enables in-app search)</span>
-            <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
-          </label>
-          <p class="hint"><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" data-i18n="settings.getKey">Get a key in Google Cloud Console ↗</a></p>
-          <div class="row buttons">
-            <button id="save-key-btn" type="button" class="btn" data-i18n="settings.saveKey">Save key</button>
-            <span id="key-status" class="hint"></span>
+          <div class="key-field">
+            <div class="key-head">
+              <label for="s-key" data-i18n="settings.key">YouTube Data API key (enables in-app search)</label>
+              <button id="key-help-btn" type="button" class="help" aria-expanded="false" aria-controls="key-help" aria-label="How to get an API key" data-i18n-aria="settings.helpAria" title="How to get an API key" data-i18n-title="settings.helpAria">?</button>
+            </div>
+            <div class="row key-row">
+              <input id="s-key" type="password" placeholder="AIza…" autocomplete="off">
+              <button id="save-key-btn" type="button" class="btn" data-i18n="settings.saveKey">Save key</button>
+            </div>
+            <p id="key-status" class="hint"></p>
+            <div id="key-help" class="key-help" hidden>
+              <p class="key-help-title" data-i18n="help.title">How to get a key (free, about 5 minutes)</p>
+              <ol>
+                <li data-i18n="help.s1">Open the Google Cloud console and create a project (or pick one).</li>
+                <li data-i18n="help.s2">Go to APIs &amp; Services → Library, search “YouTube Data API v3” and click Enable.</li>
+                <li data-i18n="help.s3">Go to APIs &amp; Services → Credentials → Create credentials → API key.</li>
+                <li data-i18n="help.s4">Open the new key and restrict it: API restrictions → YouTube Data API v3; Website restrictions → add this page’s address, for example https://karaoke.jessicarouillon.com/*</li>
+                <li data-i18n="help.s5">Copy the key, paste it above and click Save key.</li>
+              </ol>
+              <a class="btn" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" data-i18n="settings.getKey">Open Google Cloud Console ↗</a>
+            </div>
           </div>
           <hr>
           <button id="reset-btn" type="button" class="btn danger" data-i18n="settings.reset">Reset the whole night</button>

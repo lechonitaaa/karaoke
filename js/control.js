@@ -368,6 +368,12 @@ $("s-countdown").addEventListener("change", () => {
   actions.setSettings({ countdown: value });
 });
 
+$("key-help-btn").addEventListener("click", () => {
+  const open = $("key-help").hidden;
+  $("key-help").hidden = !open;
+  $("key-help-btn").setAttribute("aria-expanded", String(open));
+});
+
 function refreshKeyStatus() {
   $("key-status").textContent = t(getApiKey() === "" ? "settings.noKey" : "settings.hasKey");
 }
