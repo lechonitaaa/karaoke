@@ -32,9 +32,14 @@ cd karaoke
 ./start.sh
 ```
 
-`start.sh` serves the folder on `http://localhost:8000`. It must be served over `http://localhost`:
-opening the HTML files directly (`file://`) breaks the YouTube player. If port 8000 is busy, run
-`python3 -m http.server 8080 --bind 127.0.0.1` yourself and use that port in the URLs.
+`start.sh` serves the folder on `http://localhost:8000` and opens the control page in your default
+browser. It must be served over `http://localhost`: opening the HTML files directly (`file://`)
+breaks the YouTube player.
+
+- `./start.sh --no-open` starts the server without opening the browser.
+- If port 8000 is busy the script says so and stops. Use another port with `PORT=8080 ./start.sh`
+  (then use that port in the URLs, and add it to the API key's allowed referrers).
+- Stop the server with `Ctrl+C`.
 
 ## Set up the room (5 minutes, before the guests arrive)
 
