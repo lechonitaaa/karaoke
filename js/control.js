@@ -377,7 +377,7 @@ $("save-key-btn").addEventListener("click", () => {
 
 $("export-btn").addEventListener("click", () => {
   const rows = [["csv.singers", "csv.title", "csv.artist", "csv.video", "csv.status"].map((k) => t(k))];
-  for (const e of state.history) rows.push([e.names, e.title, e.artist, watchUrl(e.videoId), e.status]);
+  for (const e of state.history) rows.push([e.names, e.title, e.artist, watchUrl(e.videoId), t(`status.${e.status}`)]);
   const bytes = buildXlsx(rows, { sheet: t("history.title"), widths: [28, 36, 28, 46, 12] });
   const link = h("a", {
     href: URL.createObjectURL(new Blob([bytes], { type: XLSX_MIME })),
