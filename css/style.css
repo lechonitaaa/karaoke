@@ -57,11 +57,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; transition: border-color 0.2s; }
 .card:hover, .card:focus-within { border-color: var(--line-strong); }
 .card h2 {
-  margin: 0 0 1rem; font: 500 0.8rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 1.1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent);
+  font: 700 1.5rem var(--sans); letter-spacing: -0.03em; line-height: 1.1; color: var(--text);
 }
-.card h2::before { content: "// "; color: var(--slash); }
-summary { cursor: pointer; font: 500 0.8rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-details[open] summary { margin-bottom: 1rem; }
+.card h2::before { content: "// "; font-family: var(--mono); font-weight: 500; color: var(--accent); }
+summary { cursor: pointer; font: 700 1.5rem var(--sans); letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+summary::marker { color: var(--accent); }
+details[open] summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent); }
 
 label { display: block; margin-bottom: 0.8rem; font: 400 0.75rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 label.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; font-size: 0.8rem; }
