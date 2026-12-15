@@ -171,3 +171,7 @@ There is no server-side state: data stays in the browser of the host computer.
 - Let guests sign up from their phone (needs a small backend and a QR code).
 - Fair rotation so one person can't queue five songs in a row.
 - Show lyrics or a "next up" ticker while a song plays.
+
+## Visit counter
+
+Every page loads the [GoatCounter](https://www.goatcounter.com) script, which counts page views anonymously (no cookies, no personal data). It ignores `localhost`. Remove the `<script data-goatcounter=...>` line at the end of `index.html`, `control.html`, `guide.html` and `tv.html` to turn it off.
