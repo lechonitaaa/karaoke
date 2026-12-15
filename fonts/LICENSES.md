@@ -11,4 +11,4 @@ Both families are licensed under the SIL Open Font License 1.1
 
 The `.woff2` files are the Latin subsets as packaged by Fontsource (https://fontsource.org).
 
-The lucky symbols (囍, 福) in the "Festive yellow" theme are glyph outlines from Noto Sans SC (Google / Adobe, SIL Open Font License 1.1), converted to vector shapes inside `css/style.css`.
+The lucky characters (囍, 福, 喜, 春) in the "Chinese New Year" theme are glyph outlines from Noto Sans SC (Google / Adobe, SIL Open Font License 1.1), converted to vector shapes inside `css/style.css`.

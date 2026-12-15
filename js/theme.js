@@ -13,6 +13,7 @@ export const THEMES = [
   { id: "yellow", label: "theme.yellow", a: "#ffd426", b: "#d9480f" },
   { id: "blue", label: "theme.blue", a: "#29c5ff", b: "#0a1f55" },
   { id: "christmas", label: "theme.christmas", a: "#ff5c5c", b: "#0f5a3c" },
+  { id: "newyear", label: "theme.newyear", a: "#e5252f", b: "#ffd24a" },
 ];
 
 export function getTheme() {
