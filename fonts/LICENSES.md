@@ -10,3 +10,5 @@ Both families are licensed under the SIL Open Font License 1.1
 | JetBrains Mono | JetBrains | https://github.com/JetBrains/JetBrainsMono |
 
 The `.woff2` files are the Latin subsets as packaged by Fontsource (https://fontsource.org).
+
+The lucky symbols (囍, 福) in the "Festive yellow" theme are glyph outlines from Noto Sans SC (Google / Adobe, SIL Open Font License 1.1), converted to vector shapes inside `css/style.css`.

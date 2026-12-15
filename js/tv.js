@@ -3,6 +3,7 @@
 
 import { actions, load, subscribe } from "./store.js";
 import { applyStatic, t } from "./i18n.js";
+import "./theme.js";
 import { loadYouTubeApi, playerErrorKey } from "./youtube.js";
 
 const $ = (id) => document.getElementById(id);

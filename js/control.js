@@ -3,6 +3,7 @@
 
 import { actions, getApiKey, load, setApiKey, subscribe } from "./store.js";
 import { applyStatic, mountLangPicker, t } from "./i18n.js";
+import { mountThemePicker } from "./theme.js";
 import { XLSX_MIME, buildXlsx } from "./xlsx.js";
 import { checkPlayable, fetchOEmbed, parseVideoId, playerErrorKey, searchVideos, thumbUrl, watchUrl } from "./youtube.js";
 
@@ -409,6 +410,7 @@ $("reset-btn").addEventListener("click", () => {
 
 applyStatic();
 mountLangPicker($("lang-picker"));
+mountThemePicker($("theme-picker"));
 $("f-karaoke").checked = state.settings.karaokeSuffix;
 refreshKeyStatus();
 subscribe(render);
