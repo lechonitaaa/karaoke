@@ -142,6 +142,9 @@ body.tv.hide-cursor { cursor: none; }
   background-size: var(--deco-size), auto, auto;
 }
 .screen.unlock { z-index: 30; cursor: pointer; }
+/* The theme pattern stays visible but is veiled, so it never fights with the text */
+.screen::before { content: ""; position: absolute; inset: 0; background: rgba(var(--bg-rgb), 0.68); pointer-events: none; }
+.screen > :not(.then) { position: relative; }
 .eyebrow { margin: 0; font: 500 1.6vw var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .eyebrow::before { content: "// "; color: var(--slash); }
 .screen h1 { margin: 1vw 0; font-size: 9vw; font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
@@ -182,16 +185,15 @@ body.home .btn { margin: 0.4rem; font-size: 0.9rem; padding: 0.9rem 1.6rem; }
 /* ---------- "next up" corner (TV) ---------- */
 
 .next-corner {
-  position: fixed; top: 2.2vw; right: 2.2vw; z-index: 6; max-width: 32vw;
+  position: fixed; top: 2.4vw; right: 2.6vw; z-index: 6; max-width: 34vw; pointer-events: none;
   display: flex; flex-direction: column; gap: 0.2vw; text-align: right;
-  padding: 1vw 1.4vw 0.7vw; border-radius: 0.6vw; background: rgba(var(--bg-rgb), 0.28);
-  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  border-top: 0.3vw solid var(--accent); border-image: var(--bar) 1; border-image-slice: 1;
+  opacity: 0; transform: translateY(-0.8vw); transition: opacity 0.8s, transform 0.8s;
+  text-shadow: 0 0 0.9vw rgb(var(--bg-rgb)), 0 0 0.35vw rgb(var(--bg-rgb)), 0 0.1vw 0.3vw rgba(0, 0, 0, 0.8);
 }
-.next-corner strong, .next-corner span:last-child { text-shadow: 0 0 0.6vw rgba(var(--bg-rgb), 0.9), 0 0 0.2vw rgb(var(--bg-rgb)); }
-.next-label { font: 500 1vw var(--mono); letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
-.next-corner strong { font-size: 1.8vw; line-height: 1.15; letter-spacing: -0.02em; }
-.next-corner span:last-child { font: 1.2vw var(--mono); color: var(--hi); }
+.next-corner.show { opacity: 1; transform: none; }
+.next-label { font: 500 1.1vw var(--mono); letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+.next-corner strong { font-size: 2vw; line-height: 1.15; letter-spacing: -0.02em; color: var(--hi); }
+.next-corner span:last-child { font: 1.3vw var(--mono); color: var(--hi); }
 
 /* ---------- settings dropdown ---------- */
 

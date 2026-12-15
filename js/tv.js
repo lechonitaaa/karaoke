@@ -16,6 +16,7 @@ let loadedId = null; // id of the entry currently loaded in the player
 let state = load();
 let lastNoticeAt = 0;
 let lowerTimer = null;
+const NEXT_SHOWN_SECONDS = 30;
 let toastTimer = null;
 let cursorTimer = null;
 
@@ -55,11 +56,9 @@ function render(s) {
     show($("intro-then"), next ? t("tv.then", { names: next.names, title: next.title }) : "");
   }
 
-  // Small "next up" box in the corner while a video is playing.
+  // "Next up" text in the corner: filled in here, shown by tick() in the last seconds of the song.
   const upcoming = s.queue[0];
-  const corner = $("next-corner");
-  corner.hidden = !(unlocked && s.phase === "playing" && upcoming !== undefined);
-  if (!corner.hidden) {
+  if (upcoming !== undefined) {
     $("next-names").textContent = upcoming.names;
     $("next-song").textContent = upcoming.artist === "" ? upcoming.title : `${upcoming.title} – ${upcoming.artist}`;
   }
@@ -108,6 +107,7 @@ function showNotice(notice) {
 
 // Runs a few times per second: updates the countdown text and starts the video at zero.
 function tick() {
+  updateNextCorner();
   if (state.phase !== "intro") return;
   const el = $("countdown");
   if (state.paused) {
@@ -119,6 +119,21 @@ function tick() {
     el.textContent = t("tv.starting", { n: left });
     if (unlocked && playerReady && Date.now() >= state.introEndsAt) actions.go();
   }
+}
+
+// Show who sings next only during the last NEXT_SHOWN_SECONDS of the video.
+function updateNextCorner() {
+  let visible = false;
+  if (unlocked && playerReady && state.phase === "playing" && state.queue.length > 0) {
+    try {
+      const duration = player.getDuration();
+      const left = duration - player.getCurrentTime();
+      visible = duration > 0 && left <= NEXT_SHOWN_SECONDS;
+    } catch {
+      // The player is not ready to report a time yet.
+    }
+  }
+  $("next-corner").classList.toggle("show", visible);
 }
 
 // Turn YouTube's own captions off, even if the account or browser has them on by default.
