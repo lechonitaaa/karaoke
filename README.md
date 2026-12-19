@@ -174,4 +174,4 @@ There is no server-side state: data stays in the browser of the host computer.
 
 ## Visit counter
 
-Every page loads the [GoatCounter](https://www.goatcounter.com) script, which counts page views anonymously (no cookies, no personal data). It ignores `localhost`. Remove the `<script data-goatcounter=...>` line at the end of `index.html`, `control.html`, `guide.html` and `tv.html` to turn it off.
+Every page loads the [GoatCounter](https://www.goatcounter.com) script, which counts page views anonymously (no cookies, no personal data), on the shared `jessicarouillon` counter. Each view is recorded with the site's address in front of the path (for example `karaoke.jessicarouillon.com/guide`) so several apps can share one counter. It ignores `localhost`. Remove the `<script data-goatcounter=...>` line at the end of `index.html`, `control.html`, `guide.html` and `tv.html` to turn it off.
